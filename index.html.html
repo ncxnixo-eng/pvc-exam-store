@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="เช่า-ซื้อหลักสูตรการสอบ">
+    <title>เช่า-ซื้อหลักสูตรการสอบตามรายวิชาต่างๆ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt for clean, modern Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        neonGreen: {
+                            dark: '#006629',
+                            DEFAULT: '#00a844',
+                            bright: '#00e65c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Black & Neon Dark Green Theme Styling */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Better touch interaction for Android & iOS */
+        button, a, label {
+            touch-action: manipulation;
+        }
+
+        /* Smooth momentum scrolling on iOS */
+        #cartItemsContainer, #paymentOrderItems {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Ensure mobile wrapping and prevent horizontal overflow */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Fallback utility for .hidden in case Tailwind CDN is slow on mobile */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Complete standalone mobile & layout styling when CDN is blocked/offline */
+        header {
+            background-color: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid rgba(0, 168, 68, 0.35);
+            width: 100%;
+        }
+
+        header > div:first-child {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        header a.group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        header a.group > div {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header a.group span {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        header > div:first-child > div:last-child {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        #openCartBtn {
+            padding: 8px 12px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        #cartCountBadge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            background-color: #00a844;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        #mobileMenuBtn {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #mobileMenu:not(.hidden) {
+            display: block;
+            padding: 10px 16px;
+            background-color: #050505;
+            border-top: 1px solid rgba(0, 168, 68, 0.25);
+        }
+
+        #mobileMenu a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        section {
+            padding: 36px 16px;
+            width: 100%;
+        }
+
+        .max-w-5xl, .max-w-7xl {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #home .max-w-5xl {
+            text-align: center;
+        }
+
+        #home h1.neon-title {
+            font-size: clamp(24px, 6.5vw, 54px);
+            line-height: 1.25;
+            margin: 16px 0;
+        }
+
+        #home p {
+            font-size: clamp(14px, 4vw, 20px);
+            line-height: 1.65;
+            margin: 0 auto 24px auto;
+        }
+
+        #home .flex-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #home .flex-col a {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .grid-cols-3, #products .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        #products .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+            margin-bottom: 18px;
+        }
+
+        .filter-tab {
+            padding: 10px 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .neon-card {
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .neon-card h3 {
+            font-size: 17px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .neon-card p {
+            font-size: 13px;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .neon-card .pt-4 {
+            padding-top: 12px;
+            border-top: 1px solid rgba(0, 168, 68, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .neon-card .btn-neon {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        i.fa-solid, i.fa-regular, i.fa-brands {
+            font-size: 15px !important;
+        }
+
+        /* Neon Dark Green Text Glow for Title */
+        .neon-title {
+            color: #00c853;
+            text-shadow:
+                0 0 8px rgba(0, 168, 68, 0.8),
+                0 0 20px rgba(0, 168, 68, 0.55),
+                0 0 40px rgba(0, 102, 41, 0.7);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .neon-text-accent {
+            color: #00c853;
+            text-shadow: 0 0 10px rgba(0, 168, 68, 0.5);
+        }
+
+        /* Neon Border & Box Shadow Cards */
+        .neon-card {
+            background-color: #0a0a0a;
+            border: 1px solid rgba(0, 168, 68, 0.35);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .neon-card:hover {
+            border-color: #00c853;
+            box-shadow: 0 0 20px rgba(0, 168, 68, 0.25), inset 0 0 12px rgba(0, 168, 68, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Neon Buttons */
+        .btn-neon {
+            background-color: #00a844;
+            color: #ffffff;
+            border: 1px solid #00c853;
+            box-shadow: 0 0 12px rgba(0, 168, 68, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .btn-neon:hover {
+            background-color: #00c853;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.65);
+        }
+
+        .btn-neon-outline {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #00a844;
+            transition: all 0.25s ease;
+        }
+
+        .btn-neon-outline:hover {
+            background-color: rgba(0, 168, 68, 0.15);
+            border-color: #00c853;
+            box-shadow: 0 0 14px rgba(0, 168, 68, 0.4);
+        }
+
+        /* Active Filter Tab */
+        .filter-tab.active {
+            background-color: #00a844;
+            color: #ffffff;
+            border-color: #00c853;
+            box-shadow: 0 0 14px rgba(0, 168, 68, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006629;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00a844;
+        }
+
+        /* Cart Drawer Animation */
+        .drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .drawer-overlay.open .drawer-panel {
+            transform: translateX(0);
+        }
+
+        /* Toast Notification */
+        #toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col text-white antialiased">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-black/90 backdrop-blur-md border-b border-neonGreen/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-neonGreen/15 border border-neonGreen flex items-center justify-center shadow-[0_0_12px_rgba(0,168,68,0.4)] shrink-0">
+                    <i class="fa-solid fa-file-signature text-neonGreen-bright text-lg"></i>
+                </div>
+                <span class="font-semibold text-sm sm:text-base md:text-lg text-white truncate group-hover:text-neonGreen-bright transition-colors">
+                    เช่า-ซื้อหลักสูตรการสอบตามรายวิชาต่างๆ
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white">
+                <a href="#home" class="hover:text-neonGreen-bright transition-colors">หน้าแรก</a>
+                <a href="#products" class="hover:text-neonGreen-bright transition-colors">คลังข้อสอบ ปวช.</a>
+                <a href="#features" class="hover:text-neonGreen-bright transition-colors">จุดเด่นระบบ</a>
+                <a href="#contact" class="hover:text-neonGreen-bright transition-colors">ติดต่อเรา</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Cart Button -->
+                <button id="openCartBtn" aria-label="เปิดตะกร้าสินค้า" class="relative btn-neon-outline rounded-xl px-3 sm:px-4 py-2.5 flex items-center gap-2 text-sm font-medium shrink-0">
+                    <i class="fa-solid fa-cart-shopping text-neonGreen-bright"></i>
+                    <span class="hidden sm:inline">ตะกร้า</span>
+                    <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-neonGreen text-white text-xs font-bold shadow-[0_0_8px_rgba(0,200,83,0.6)]">
+                        0
+                    </span>
+                </button>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobileMenuBtn" aria-label="เปิดเมนู" class="md:hidden btn-neon-outline rounded-xl w-10 h-10 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-bars text-neonGreen-bright"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <nav id="mobileMenu" class="hidden md:hidden border-t border-neonGreen/20 bg-black/95 px-4 py-3 space-y-1">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-neonGreen/15 hover:text-neonGreen-bright transition-colors">
+                <i class="fa-solid fa-house w-5 mr-2 text-neonGreen-bright"></i>หน้าแรก
+            </a>
+            <a href="#products" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-neonGreen/15 hover:text-neonGreen-bright transition-colors">
+                <i class="fa-solid fa-layer-group w-5 mr-2 text-neonGreen-bright"></i>คลังข้อสอบ ปวช.
+            </a>
+            <a href="#features" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-neonGreen/15 hover:text-neonGreen-bright transition-colors">
+                <i class="fa-solid fa-star w-5 mr-2 text-neonGreen-bright"></i>จุดเด่นระบบ
+            </a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-white hover:bg-neonGreen/15 hover:text-neonGreen-bright transition-colors">
+                <i class="fa-solid fa-envelope w-5 mr-2 text-neonGreen-bright"></i>ติดต่อเรา
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Main Storefront View -->
+        <div id="main-page">
+
+        <!-- Hero Section -->
+        <section id="home" class="relative py-14 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center">
+                <!-- Subtle Tag -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/40 text-white text-xs sm:text-sm mb-8">
+                    <span class="w-2 h-2 rounded-full bg-neonGreen-bright animate-pulse"></span>
+                    <span>ศูนย์รวมแนวข้อสอบและแบบฝึกหัด ระดับ ปวช.</span>
+                </div>
+
+                <!-- Main Neon Dark Green Title -->
+                <h1 class="neon-title text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-wide mb-8">
+                    เช่า-ซื้อหลักสูตรการสอบตามรายวิชาต่างๆ
+                </h1>
+
+                <!-- Concise Thai Description (10-20 words) in crisp white -->
+                <p class="max-w-3xl mx-auto text-white text-base sm:text-xl lg:text-2xl font-light leading-relaxed mb-10">
+                    เว็บไซต์รวบรวมตัวอย่างข้อสอบและแบบฝึกหัดตามรายวิชาระดับ ปวช. ในวิทยาลัยอาชีวศึกษา เพื่อช่วยเตรียมความพร้อมก่อนสอบจริงได้อย่างมั่นใจ
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#products" class="w-full sm:w-auto btn-neon rounded-xl px-8 py-3.5 text-base font-medium flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                        เลือกซื้อหรือเช่าแนวข้อสอบ
+                    </a>
+                    <a href="#features" class="w-full sm:w-auto btn-neon-outline rounded-xl px-8 py-3.5 text-base font-medium flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i>
+                        ดูจุดเด่นระบบ
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products / Packages Section -->
+        <section id="products" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-neonGreen/20 bg-[#050505]">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                            แนวข้อสอบและ<span class="neon-text-accent">แบบฝึกหัด ปวช.</span>
+                        </h2>
+                        <p class="text-white/90 text-sm sm:text-base font-light">
+                            เลือกซื้อขาดเพื่อเก็บไว้อ่านทบทวนตลอดหลักสูตร หรือเช่ารายเดือนสำหรับติวเข้มก่อนสอบปลายภาค
+                        </p>
+                    </div>
+
+                    <!-- Interactive Category Filter Tabs -->
+                    <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3" role="tablist" aria-label="ตัวกรองประเภทสินค้า">
+                        <button class="filter-tab active px-3 sm:px-5 py-2.5 rounded-xl border border-neonGreen/40 text-xs sm:text-sm font-medium text-white transition-all text-center" data-filter="all">
+                            ทั้งหมด
+                        </button>
+                        <button class="filter-tab px-3 sm:px-5 py-2.5 rounded-xl border border-neonGreen/40 text-xs sm:text-sm font-medium text-white hover:border-neonGreen transition-all text-center" data-filter="buy">
+                            <i class="fa-solid fa-bag-shopping mr-1 text-neonGreen-bright"></i>ซื้อขาด
+                        </button>
+                        <button class="filter-tab px-3 sm:px-5 py-2.5 rounded-xl border border-neonGreen/40 text-xs sm:text-sm font-medium text-white hover:border-neonGreen transition-all text-center" data-filter="rent">
+                            <i class="fa-solid fa-clock-rotate-left mr-1 text-neonGreen-bright"></i>เช่า
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-neonGreen/20">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">
+                        ทำไมต้องใช้<span class="neon-text-accent">แพลตฟอร์มของเรา</span>
+                    </h2>
+                    <p class="text-white/90 text-sm sm:text-base font-light">
+                        ออกแบบมาเพื่อช่วยให้นักศึกษาระดับ ปวช. เตรียมตัวสอบตามรายวิชาในวิทยาลัยอาชีวศึกษาได้อย่างมีประสิทธิภาพ
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Feature 1 -->
+                    <div class="neon-card rounded-2xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-neonGreen/15 border border-neonGreen flex items-center justify-center mb-5 shadow-[0_0_15px_rgba(0,168,68,0.3)]">
+                            <i class="fa-solid fa-bolt text-neonGreen-bright text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">ดาวน์โหลดและฝึกทำทันที</h3>
+                        <p class="text-white/90 text-sm font-light leading-relaxed">
+                            ชำระเงินเสร็จรับไฟล์ตัวอย่างข้อสอบพร้อมเฉลยละเอียดและสิทธิ์เข้าทำแบบทดสอบออนไลน์ได้ทันที 24 ชั่วโมง
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="neon-card rounded-2xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-neonGreen/15 border border-neonGreen flex items-center justify-center mb-5 shadow-[0_0_15px_rgba(0,168,68,0.3)]">
+                            <i class="fa-solid fa-sliders text-neonGreen-bright text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">ยืดหยุ่นทั้งซื้อและเช่า</h3>
+                        <p class="text-white/90 text-sm font-light leading-relaxed">
+                            เลือกซื้อขาดสำหรับรายวิชาพื้นฐานที่ใช้ออกสอบบ่อย หรือเช่ารายเดือนเพื่อประหยัดค่าใช้จ่ายในช่วงสอบ
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="neon-card rounded-2xl p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-neonGreen/15 border border-neonGreen flex items-center justify-center mb-5 shadow-[0_0_15px_rgba(0,168,68,0.3)]">
+                            <i class="fa-solid fa-mobile-screen-button text-neonGreen-bright text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">ตรงตามหลักสูตร ปวช.</h3>
+                        <p class="text-white/90 text-sm font-light leading-relaxed">
+                            อัปเดตเนื้อหาและแนวข้อสอบให้สอดคล้องกับรายวิชาในวิทยาลัยอาชีวศึกษาและวิทยาลัยเทคนิค ใช้งานได้ทุกอุปกรณ์
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- Dedicated Payment Page View (Hidden by default) -->
+        <section id="payment-page" class="hidden py-12 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <!-- Back Button -->
+                <button id="backToStoreBtn" class="btn-neon-outline rounded-xl px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 mb-8">
+                    <i class="fa-solid fa-arrow-left text-neonGreen-bright"></i>
+                    กลับไปหน้าหลัก
+                </button>
+
+                <!-- Page Header -->
+                <div class="mb-10">
+                    <h1 class="neon-title text-2xl sm:text-4xl font-bold mb-2">
+                        ชำระเงิน / ยืนยันคำสั่งซื้อ
+                    </h1>
+                    <p class="text-white/85 text-sm sm:text-base font-light">
+                        เลือกช่องทางการชำระเงินที่สะดวก โอนเงินตามยอดรวม แล้วแนบสลิปเพื่อยืนยันรายการ
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Payment Methods -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="neon-card rounded-2xl p-6">
+                            <h2 class="text-lg font-semibold text-white mb-5 flex items-center gap-2.5">
+                                <i class="fa-solid fa-wallet text-neonGreen-bright"></i>
+                                เลือกช่องทางการชำระเงิน
+                            </h2>
+
+                            <!-- Method Selector Tabs -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                                <button type="button" class="payment-method-tab active p-4 rounded-xl border border-neonGreen text-left transition-all bg-neonGreen/20 shadow-[0_0_12px_rgba(0,168,68,0.35)]" data-method="scb">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-[#4e2e7f] flex items-center justify-center shrink-0 border border-white/20">
+                                            <i class="fa-solid fa-building-columns text-white text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-white text-sm">1. ธนาคารไทยพาณิชย์</div>
+                                            <div class="text-xs text-white/80">SCB Bank Transfer</div>
+                                        </div>
+                                    </div>
+                                </button>
+
+                                <button type="button" class="payment-method-tab p-4 rounded-xl border border-neonGreen/40 text-left transition-all bg-black hover:border-neonGreen" data-method="truemoney">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-[#ff6600] flex items-center justify-center shrink-0 border border-white/20">
+                                            <i class="fa-solid fa-mobile-screen-button text-white text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-white text-sm">2. TrueMoney Wallet</div>
+                                            <div class="text-xs text-white/80">โอนผ่านวอลเล็ท</div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- SCB Details Panel -->
+                            <div id="panel-scb" class="payment-panel p-5 rounded-xl bg-black border border-neonGreen/40 space-y-4">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <span class="text-sm text-white/80">ธนาคาร</span>
+                                    <span class="font-semibold text-white">ธนาคารไทยพาณิชย์ (SCB)</span>
+                                </div>
+                                <div class="flex items-center justify-between flex-wrap gap-2 pt-3 border-t border-neonGreen/20">
+                                    <span class="text-sm text-white/80">ชื่อบัญชี</span>
+                                    <span class="font-semibold text-white">ภสิช เสียงเพราะ</span>
+                                </div>
+                                <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-neonGreen/20">
+                                    <div>
+                                        <div class="text-xs text-white/75 mb-1">เลขที่บัญชี</div>
+                                        <div class="text-xl sm:text-2xl font-bold neon-text-accent tracking-wider">5594121790</div>
+                                    </div>
+                                    <button type="button" onclick="copyText('5594121790', 'คัดลอกเลขที่บัญชี SCB แล้ว')" class="w-full sm:w-auto btn-neon-outline rounded-lg px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shrink-0">
+                                        <i class="fa-regular fa-copy text-neonGreen-bright"></i>
+                                        คัดลอกเลขบัญชี
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TrueMoney Details Panel -->
+                            <div id="panel-truemoney" class="payment-panel hidden p-5 rounded-xl bg-black border border-neonGreen/40 space-y-4">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <span class="text-sm text-white/80">ช่องทาง</span>
+                                    <span class="font-semibold text-white">TrueMoney Wallet</span>
+                                </div>
+                                <div class="flex items-center justify-between flex-wrap gap-3 pt-3 border-t border-neonGreen/20">
+                                    <div>
+                                        <div class="text-xs text-white/75 mb-1">เบอร์โทรศัพท์</div>
+                                        <div class="text-xl sm:text-2xl font-bold neon-text-accent tracking-wider">0636795165</div>
+                                    </div>
+                                    <button type="button" onclick="copyText('0636795165', 'คัดลอกเบอร์ TrueMoney แล้ว')" class="w-full sm:w-auto btn-neon-outline rounded-lg px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shrink-0">
+                                        <i class="fa-regular fa-copy text-neonGreen-bright"></i>
+                                        คัดลอกเบอร์โทร
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slip Upload Card -->
+                        <div class="neon-card rounded-2xl p-6">
+                            <h2 class="text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
+                                <i class="fa-solid fa-receipt text-neonGreen-bright"></i>
+                                แนบสลิปการโอนเงิน
+                            </h2>
+                            <label for="slipInput" class="block w-full cursor-pointer rounded-xl border-2 border-dashed border-neonGreen/45 hover:border-neonGreen bg-black/60 p-6 text-center transition-all">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl text-neonGreen-bright mb-3"></i>
+                                <p class="text-sm font-medium text-white mb-1">คลิกเพื่อเลือกรูปสลิปการโอนเงิน</p>
+                                <p class="text-xs text-white/70">รองรับไฟล์ JPG, PNG</p>
+                                <input id="slipInput" type="file" accept="image/*" class="hidden">
+                            </label>
+                            <div id="slipPreviewBox" class="hidden mt-4 p-3 rounded-xl bg-neonGreen/10 border border-neonGreen/40 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <i class="fa-solid fa-file-image text-neonGreen-bright shrink-0"></i>
+                                    <span id="slipFileName" class="text-sm text-white truncate"></span>
+                                </div>
+                                <button type="button" id="removeSlipBtn" class="text-white/70 hover:text-red-400 p-1 shrink-0" aria-label="ลบไฟล์สลิป">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Order Summary -->
+                    <div class="lg:col-span-5">
+                        <div class="neon-card rounded-2xl p-6 sticky top-24 space-y-5">
+                            <h2 class="text-lg font-semibold text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-clipboard-list text-neonGreen-bright"></i>
+                                สรุปรายการสั่งซื้อ
+                            </h2>
+
+                            <div id="paymentOrderItems" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                                <!-- Rendered via JS -->
+                            </div>
+
+                            <div class="pt-4 border-t border-neonGreen/30 space-y-2">
+                                <div class="flex items-center justify-between text-sm text-white/85">
+                                    <span>จำนวนรายการทั้งหมด</span>
+                                    <span id="paymentTotalItems">0 รายการ</span>
+                                </div>
+                                <div class="flex items-center justify-between text-lg font-bold pt-2">
+                                    <span class="text-white">ยอดชำระสุทธิ</span>
+                                    <span id="paymentTotalPrice" class="text-2xl neon-text-accent">฿0</span>
+                                </div>
+                            </div>
+
+                            <button type="button" id="confirmPaymentBtn" class="w-full btn-neon rounded-xl py-3.5 text-base font-semibold flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                ยืนยันการชำระเงิน
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="bg-[#050505] border-t border-neonGreen/30 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- About -->
+            <div>
+                <h3 class="neon-text-accent text-lg font-bold mb-3">
+                    เช่า-ซื้อหลักสูตรการสอบตามรายวิชาต่างๆ
+                </h3>
+                <p class="text-white/90 text-sm font-light leading-relaxed">
+                    ศูนย์รวมตัวอย่างข้อสอบและแบบฝึกหัดตามรายวิชาระดับ ปวช. ในวิทยาลัยอาชีวศึกษา แบบซื้อขาดและเช่ารายเดือน
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-white font-semibold mb-3">เมนูลัด</h4>
+                <ul class="space-y-2 text-sm text-white/90">
+                    <li><a href="#home" class="hover:text-neonGreen-bright transition-colors">หน้าแรก</a></li>
+                    <li><a href="#products" class="hover:text-neonGreen-bright transition-colors">คลังข้อสอบ ปวช.</a></li>
+                    <li><a href="#features" class="hover:text-neonGreen-bright transition-colors">จุดเด่นระบบ</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-white font-semibold mb-3">ติดต่อสอบถาม</h4>
+                <ul class="space-y-2.5 text-sm text-white/90">
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-envelope text-neonGreen-bright"></i>
+                        <span>support@vocational-exam.th</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-phone text-neonGreen-bright"></i>
+                        <span>02-123-4567</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-line text-neonGreen-bright"></i>
+                        <span>@pvc_exam</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-neonGreen/20 text-center text-xs sm:text-sm text-white/80">
+            &copy; 2026 เช่า-ซื้อหลักสูตรการสอบตามรายวิชาต่างๆ. สงวนลิขสิทธิ์ทั้งหมด.
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer Modal -->
+    <div id="cartDrawer" class="drawer-overlay fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm" aria-hidden="true">
+        <div class="drawer-panel w-full max-w-md bg-[#0a0a0a] border-l border-neonGreen/50 h-full flex flex-col shadow-[0_0_40px_rgba(0,168,68,0.2)]">
+            <!-- Drawer Header -->
+            <div class="p-5 border-b border-neonGreen/30 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-cart-shopping text-neonGreen-bright text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">ตะกร้าสินค้าของคุณ</h3>
+                </div>
+                <button id="closeCartBtn" aria-label="ปิดตะกร้าสินค้า" class="w-9 h-9 rounded-lg border border-neonGreen/30 text-white hover:border-neonGreen hover:bg-neonGreen/15 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-5 border-t border-neonGreen/30 bg-black space-y-4">
+                <div class="flex items-center justify-between text-base">
+                    <span class="text-white/90">ยอดรวมทั้งหมด</span>
+                    <span id="cartTotalPrice" class="text-2xl font-bold neon-text-accent">฿0</span>
+                </div>
+                <button id="checkoutBtn" class="w-full btn-neon rounded-xl py-3.5 text-base font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-credit-card"></i>
+                    ดำเนินการสั่งซื้อ / เช่า
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Checkout Confirmation Modal (No alert()) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="neon-card rounded-2xl max-w-sm w-full p-6 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-neonGreen/20 border border-neonGreen flex items-center justify-center mb-4">
+                <i class="fa-solid fa-check text-neonGreen-bright text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">ทำรายการสำเร็จ!</h3>
+            <p id="checkoutSummaryText" class="text-white/90 text-sm font-light mb-6 leading-relaxed"></p>
+            <button id="closeCheckoutModal" class="w-full btn-neon rounded-xl py-2.5 font-medium">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#0a0a0a] border border-neonGreen text-white text-sm shadow-[0_0_20px_rgba(0,168,68,0.45)] flex items-center gap-2.5 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-neonGreen-bright"></i>
+        <span id="toastMessage">เพิ่มสินค้าลงตะกร้าแล้ว</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Catalog of Vocational Certificate (ปวช.) exam samples & practice tests (Buy & Rent)
+        const products = [
+            {
+                id: 1,
+                title: "ชุดแนวข้อสอบ คณิตศาสตร์พื้นฐานอาชีพ (ปวช.)",
+                description: "รวมตัวอย่างข้อสอบเรื่องอัตราส่วน ร้อยละ สมการ และสถิติเบื้องต้น พร้อมเฉลยวิธีทำละเอียดครบทุกข้อ",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 290,
+                unit: "",
+                icon: "fa-calculator"
+            },
+            {
+                id: 2,
+                title: "เช่าคลังข้อสอบ ภาษาอังกฤษเพื่อการสื่อสาร",
+                description: "ฝึกทำข้อสอบการอ่าน คำศัพท์ในงานอาชีพ และบทสนทนาประจำวัน พร้อมระบบตรวจคะแนนอัตโนมัติ",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 120,
+                unit: "/เดือน",
+                icon: "fa-language"
+            },
+            {
+                id: 3,
+                title: "แนวข้อสอบ การบัญชีเบื้องต้น (พร้อมเฉลย)",
+                description: "ครอบคลุมการวิเคราะห์รายการค้า การบันทึกสมุดรายวันทั่วไป บัญชีแยกประเภท และงบทดลอง",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 350,
+                unit: "",
+                icon: "fa-file-invoice-dollar"
+            },
+            {
+                id: 4,
+                title: "เช่าชุดติวข้อสอบ เขียนแบบเทคนิคเบื้องต้น",
+                description: "รวมโจทย์ฝึกอ่านแบบ ภาพฉาย ภาพไอโซเมตริก และสัญลักษณ์มาตรฐานในงานช่างอุตสาหกรรม",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 150,
+                unit: "/เดือน",
+                icon: "fa-compass-drafting"
+            },
+            {
+                id: 5,
+                title: "ตัวอย่างข้อสอบ โปรแกรมตารางงาน (Excel)",
+                description: "ฝึกใช้สูตรคำนวณ ฟังก์ชัน IF, VLOOKUP และการสร้างกราฟ พร้อมไฟล์โจทย์ปฏิบัติให้ทดลองทำจริง",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 250,
+                unit: "",
+                icon: "fa-table"
+            },
+            {
+                id: 6,
+                title: "เช่าคลังข้อสอบ งานไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น",
+                description: "แบบทดสอบเรื่องกฎของโอห์ม วงจรอนุกรม-ขนาน การวัดค่าไฟฟ้า และความปลอดภัยในงานช่าง",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 140,
+                unit: "/เดือน",
+                icon: "fa-bolt"
+            },
+            {
+                id: 7,
+                title: "ชุดแนวข้อสอบ วิทยาศาสตร์เพื่อพัฒนาทักษะชีวิต",
+                description: "รวมโจทย์เรื่องสารและสมบัติของสาร แรงและการเคลื่อนที่ พลังงาน และสิ่งแวดล้อมในชีวิตประจำวัน",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 260,
+                unit: "",
+                icon: "fa-flask"
+            },
+            {
+                id: 8,
+                title: "เช่าคลังข้อสอบ ภาษาไทยเพื่อการสื่อสาร",
+                description: "ฝึกทำข้อสอบการอ่านจับใจความ การเขียนรายงาน การใช้ภาษาในงานอาชีพ และการสื่อสารอย่างมีประสิทธิภาพ",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 100,
+                unit: "/เดือน",
+                icon: "fa-book-open"
+            },
+            {
+                id: 9,
+                title: "แนวข้อสอบ หน้าที่พลเมืองและศีลธรรม (พร้อมเฉลย)",
+                description: "ครอบคลุมเรื่องสิทธิและหน้าที่ของพลเมือง วัฒนธรรมไทย จริยธรรมในการทำงาน และหลักปรัชญาของเศรษฐกิจพอเพียง",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 190,
+                unit: "",
+                icon: "fa-scale-balanced"
+            },
+            {
+                id: 10,
+                title: "เช่าชุดติวข้อสอบ การขายเบื้องต้น",
+                description: "แบบทดสอบเรื่องกระบวนการขาย เทคนิคการนำเสนอสินค้า การปิดการขาย และจิตวิทยาการบริการลูกค้า",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 120,
+                unit: "/เดือน",
+                icon: "fa-handshake"
+            },
+            {
+                id: 11,
+                title: "ชุดแนวข้อสอบ การตลาดเบื้องต้น (ปวช.)",
+                description: "รวมตัวอย่างข้อสอบเรื่องส่วนประสมทางการตลาด 4Ps พฤติกรรมผู้บริโภค และการวางแผนการตลาดเบื้องต้น",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 280,
+                unit: "",
+                icon: "fa-bullhorn"
+            },
+            {
+                id: 12,
+                title: "เช่าคลังข้อสอบ ระบบปฏิบัติการเบื้องต้น",
+                description: "ฝึกทำข้อสอบเกี่ยวกับการติดตั้งและใช้งานระบบปฏิบัติการ การจัดการไฟล์ ระบบเครือข่ายเบื้องต้น และความปลอดภัย",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 130,
+                unit: "/เดือน",
+                icon: "fa-desktop"
+            },
+            {
+                id: 13,
+                title: "แนวข้อสอบ การเขียนโปรแกรมคอมพิวเตอร์เบื้องต้น",
+                description: "ครอบคลุมการออกแบบอัลกอริทึม ผังงาน (Flowchart) ตัวแปร เงื่อนไข ลูป และตัวอย่างโจทย์โค้ดพร้อมเฉลย",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 320,
+                unit: "",
+                icon: "fa-code"
+            },
+            {
+                id: 14,
+                title: "เช่าชุดติวข้อสอบ งานเครื่องยนต์เบื้องต้น",
+                description: "แบบทดสอบหลักการทำงานเครื่องยนต์ 4 จังหวะ ระบบหล่อลื่น ระบบระบายความร้อน และการถอดประกอบชิ้นส่วน",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 150,
+                unit: "/เดือน",
+                icon: "fa-gears"
+            },
+            {
+                id: 15,
+                title: "ชุดแนวข้อสอบ งานเชื่อมและโลหะแผ่นเบื้องต้น",
+                description: "รวมโจทย์ความรู้เกี่ยวกับการเชื่อมไฟฟ้า ลวดเชื่อม การพับขึ้นรูปโลหะแผ่น และอุปกรณ์ป้องกันอันตรายส่วนบุคคล",
+                type: "buy",
+                typeLabel: "ซื้อขาด",
+                price: 290,
+                unit: "",
+                icon: "fa-fire-flame-curved"
+            },
+            {
+                id: 16,
+                title: "เช่าคลังข้อสอบ กฎหมายพาณิชย์",
+                description: "ฝึกทำข้อสอบเรื่องนิติกรรม สัญญาซื้อขาย กฎหมายแรงงานเบื้องต้น และความรู้เกี่ยวกับการประกอบธุรกิจ",
+                type: "rent",
+                typeLabel: "เช่ารายเดือน",
+                price: 110,
+                unit: "/เดือน",
+                icon: "fa-gavel"
+            }
+        ];
+
+        // State
+        let currentFilter = "all";
+        let cart = [];
+
+        // DOM Elements
+        const productGrid = document.getElementById("productGrid");
+        const filterTabs = document.querySelectorAll(".filter-tab");
+        const cartDrawer = document.getElementById("cartDrawer");
+        const openCartBtn = document.getElementById("openCartBtn");
+        const closeCartBtn = document.getElementById("closeCartBtn");
+        const cartItemsContainer = document.getElementById("cartItemsContainer");
+        const cartCountBadge = document.getElementById("cartCountBadge");
+        const cartTotalPrice = document.getElementById("cartTotalPrice");
+        const checkoutBtn = document.getElementById("checkoutBtn");
+        const checkoutModal = document.getElementById("checkoutModal");
+        const checkoutSummaryText = document.getElementById("checkoutSummaryText");
+        const closeCheckoutModal = document.getElementById("closeCheckoutModal");
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+        const mainPage = document.getElementById("main-page");
+        const paymentPage = document.getElementById("payment-page");
+        const backToStoreBtn = document.getElementById("backToStoreBtn");
+        const paymentMethodTabs = document.querySelectorAll(".payment-method-tab");
+        const panelScb = document.getElementById("panel-scb");
+        const panelTrueMoney = document.getElementById("panel-truemoney");
+        const paymentOrderItems = document.getElementById("paymentOrderItems");
+        const paymentTotalItems = document.getElementById("paymentTotalItems");
+        const paymentTotalPrice = document.getElementById("paymentTotalPrice");
+        const slipInput = document.getElementById("slipInput");
+        const slipPreviewBox = document.getElementById("slipPreviewBox");
+        const slipFileName = document.getElementById("slipFileName");
+        const removeSlipBtn = document.getElementById("removeSlipBtn");
+        const confirmPaymentBtn = document.getElementById("confirmPaymentBtn");
+
+        let selectedPaymentMethod = "scb";
+        let toastTimer;
+
+        // Show subtle toast message
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2400);
+        }
+
+        // Format number to THB
+        function formatTHB(amount) {
+            return `฿${amount.toLocaleString("th-TH")}`;
+        }
+
+        // Render product cards based on active filter
+        function renderProducts() {
+            const filtered = currentFilter === "all"
+                ? products
+                : products.filter(item => item.type === currentFilter);
+
+            productGrid.innerHTML = filtered.map(item => `
+                <article class="neon-card rounded-2xl p-6 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${item.icon} text-neonGreen-bright text-xl"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium border ${
+                                item.type === 'buy'
+                                    ? 'bg-neonGreen/20 border-neonGreen text-white'
+                                    : 'bg-black border-neonGreen/60 text-white'
+                            }">
+                                ${item.typeLabel}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2 leading-snug">
+                            ${item.title}
+                        </h3>
+                        <p class="text-white/85 text-sm font-light leading-relaxed mb-6">
+                            ${item.description}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-neonGreen/20 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-2xl font-bold neon-text-accent">${formatTHB(item.price)}</span>
+                            <span class="text-xs text-white/80">${item.unit}</span>
+                        </div>
+                        <button
+                            onclick="addToCart(${item.id})"
+                            class="btn-neon rounded-xl px-4 py-2.5 text-sm font-medium flex items-center gap-2 shrink-0"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            ${item.type === 'buy' ? 'ซื้อเลย' : 'เช่าเลย'}
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+        // Add product to cart and go straight to payment page
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`เพิ่ม "${product.title}" ลงตะกร้าแล้ว`);
+            showPaymentPage();
+        };
+
+        // Remove or decrease quantity
+        window.changeQty = function(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        };
+
+        // Update cart drawer UI and totals
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountBadge.textContent = totalItems;
+            cartTotalPrice.textContent = formatTHB(totalPrice);
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-white/70">
+                        <i class="fa-solid fa-basket-shopping text-4xl text-neonGreen/60 mb-4"></i>
+                        <p class="text-base font-medium text-white mb-1">ตะกร้ายังว่างอยู่</p>
+                        <p class="text-sm font-light">เลือกซื้อหรือเช่าแนวข้อสอบ ปวช. ที่ต้องการได้เลย</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add("opacity-50", "cursor-not-allowed");
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.classList.remove("opacity-50", "cursor-not-allowed");
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="p-4 rounded-xl bg-black border border-neonGreen/30 flex flex-col gap-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="inline-block text-[11px] px-2 py-0.5 rounded bg-neonGreen/20 border border-neonGreen/40 text-white mb-1.5">
+                                ${item.typeLabel}
+                            </span>
+                            <h4 class="text-sm font-medium text-white leading-snug">${item.title}</h4>
+                        </div>
+                        <button onclick="changeQty(${item.id}, -${item.qty})" aria-label="ลบรายการ" class="text-white/60 hover:text-red-400 transition-colors p-1">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg border border-neonGreen/40 hover:bg-neonGreen/20 text-white flex items-center justify-center text-xs">-</button>
+                            <span class="w-6 text-center text-sm font-medium text-white">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg border border-neonGreen/40 hover:bg-neonGreen/20 text-white flex items-center justify-center text-xs">+</button>
+                        </div>
+                        <span class="font-semibold neon-text-accent text-sm">
+                            ${formatTHB(item.price * item.qty)}${item.unit}
+                        </span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Open & Close Cart Drawer
+        function openCart() {
+            cartDrawer.classList.add("open");
+            cartDrawer.setAttribute("aria-hidden", "false");
+        }
+
+        function closeCart() {
+            cartDrawer.classList.remove("open");
+            cartDrawer.setAttribute("aria-hidden", "true");
+        }
+
+        openCartBtn.addEventListener("click", openCart);
+        closeCartBtn.addEventListener("click", closeCart);
+        cartDrawer.addEventListener("click", (e) => {
+            if (e.target === cartDrawer) closeCart();
+        });
+
+        // Mobile Navigation Menu Toggle
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                showMainPage();
+            });
+        });
+
+        // Filter Tab Click Handlers
+        filterTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                filterTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                currentFilter = tab.dataset.filter;
+                renderProducts();
+            });
+        });
+
+        // One-click copy helper (uses execCommand fallback for iFrame compatibility)
+        window.copyText = function(text, message) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(message);
+            } catch (err) {
+                showToast("ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง");
+            }
+            document.body.removeChild(tempInput);
+        };
+
+        // Render Payment Page Order Summary
+        function renderPaymentSummary() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            paymentTotalItems.textContent = `${totalItems} รายการ`;
+            paymentTotalPrice.textContent = formatTHB(totalPrice);
+
+            paymentOrderItems.innerHTML = cart.map(item => `
+                <div class="p-3 rounded-xl bg-black border border-neonGreen/25 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-sm font-medium text-white leading-snug">${item.title}</div>
+                        <div class="text-xs text-white/75 mt-1">${item.typeLabel} × ${item.qty}</div>
+                    </div>
+                    <div class="text-sm font-semibold neon-text-accent shrink-0">
+                        ${formatTHB(item.price * item.qty)}${item.unit}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function showPaymentPage() {
+            renderPaymentSummary();
+            mainPage.classList.add("hidden");
+            paymentPage.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showMainPage() {
+            paymentPage.classList.add("hidden");
+            mainPage.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        backToStoreBtn.addEventListener("click", showMainPage);
+
+        // Payment Method Tab Switching
+        paymentMethodTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                selectedPaymentMethod = tab.dataset.method;
+                paymentMethodTabs.forEach(t => {
+                    t.classList.remove("active", "border-neonGreen", "bg-neonGreen/20", "shadow-[0_0_12px_rgba(0,168,68,0.35)]");
+                    t.classList.add("border-neonGreen/40", "bg-black");
+                });
+                tab.classList.add("active", "border-neonGreen", "bg-neonGreen/20", "shadow-[0_0_12px_rgba(0,168,68,0.35)]");
+                tab.classList.remove("border-neonGreen/40", "bg-black");
+
+                if (selectedPaymentMethod === "scb") {
+                    panelScb.classList.remove("hidden");
+                    panelTrueMoney.classList.add("hidden");
+                } else {
+                    panelScb.classList.add("hidden");
+                    panelTrueMoney.classList.remove("hidden");
+                }
+            });
+        });
+
+        // Slip File Upload Preview
+        slipInput.addEventListener("change", () => {
+            if (slipInput.files && slipInput.files[0]) {
+                slipFileName.textContent = slipInput.files[0].name;
+                slipPreviewBox.classList.remove("hidden");
+            } else {
+                slipPreviewBox.classList.add("hidden");
+            }
+        });
+
+        removeSlipBtn.addEventListener("click", () => {
+            slipInput.value = "";
+            slipPreviewBox.classList.add("hidden");
+        });
+        // Checkout Action -> Switch to dedicated Payment Page
+        checkoutBtn.addEventListener("click", () => {
+            if (cart.length === 0) return;
+            closeCart();
+            showPaymentPage();
+        });
+
+        // Confirm Payment Action
+        confirmPaymentBtn.addEventListener("click", () => {
+            if (cart.length === 0) return;
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const methodLabel = selectedPaymentMethod === "scb"
+                ? "ธนาคารไทยพาณิชย์ (SCB)"
+                : "TrueMoney Wallet";
+
+            checkoutSummaryText.textContent = `ขอบคุณที่เลือกใช้บริการ ชำระผ่าน ${methodLabel} จำนวน ${totalItems} รายการ ยอดชำระรวม ${formatTHB(totalPrice)} ระบบกำลังตรวจสอบและจัดเตรียมสิทธิ์การเข้าถึงให้คุณ`;
+            checkoutModal.classList.remove("hidden");
+            checkoutModal.classList.add("flex");
+
+            cart = [];
+            slipInput.value = "";
+            slipPreviewBox.classList.add("hidden");
+            updateCartUI();
+            showMainPage();
+        });
+
+        closeCheckoutModal.addEventListener("click", () => {
+            checkoutModal.classList.add("hidden");
+            checkoutModal.classList.remove("flex");
+        });
+
+        // Initial Render
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
